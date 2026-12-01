@@ -50,7 +50,8 @@ def train(dataFrame, mode, dataset):
         min_samples_leaf= 2, 
         max_features= 'sqrt', 
         max_depth= None, 
-        bootstrap= False
+        bootstrap= False,
+        random_state= 42
     )
 
     RandomForestModel = Pipeline([('tfidf', NGramWordVectorizer), ('classifier', RandomForestHolder)])

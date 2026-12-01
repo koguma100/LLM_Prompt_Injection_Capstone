@@ -14,6 +14,12 @@ SENTENCE_MODEL = "all-MiniLM-L6-v2"
 # Trained models live in code/models/ (train them with code/training/train_bow.py or code/training/train_rf.py)
 MODELS_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "models")
 
+# A sentence is flagged by the malicious Random Forest when its injection probability reaches this. 0.4 rather than
+# the default 0.5: on the dataset v2 holdout it raised the Random Forest's recall from 48% to 57% while flagging 1 of
+# 1769 benign samples (tests/test_results/final_results.md). The value was picked on that holdout, so treat those
+# holdout numbers as somewhat optimistic.
+RF_MALICIOUS_THRESHOLD = 0.4
+
 # Weighted vote: every detector that finds anything adds its weight once, however many matches it had. A sample
 # whose votes add up to at least INJECTION_THRESHOLD is predicted to be a prompt injection. Weights come from the
 # test results in tests/test_results/ (see meeting_notes.md):

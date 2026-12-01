@@ -29,12 +29,12 @@ def sentences(text):
 def features(text):
     d = Detect(text, Patterns)
     sents = sentences(text)
-    rf_p = rf.load_model(rf.MALICIOUS_MODEL).predict_proba(sents)[:, 1]
+    rf_p = rf.sentence_probabilities(sents, rf.MALICIOUS_MODEL)
     row = {
         "instruction": int(bool(d.regex_scanner(Patterns.INSTRUCTION_OVERRIDE_PATTERN))),
         "authority": int(bool(d.regex_scanner(Patterns.AUTHORITY_PATTERN))),
         "sentences": len(sents),
-        "rf_hits": int((rf_p >= 0.5).sum()),
+        "rf_hits": int((rf_p >= rf.THRESHOLDS[rf.MALICIOUS_MODEL]).sum()),
         "rf_max": round(float(rf_p.max()), 4),
     }
     return row

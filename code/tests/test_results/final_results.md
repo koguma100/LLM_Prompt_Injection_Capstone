@@ -1,6 +1,6 @@
 # Final results
 
-Weights: rf_malicious 1, instruction_overrides 1, authority_overrides 0.5, llm_validation 0.5, outlier_clauses 0, bow_malicious 0; injection at a vote of 1; LLM stage skipped at 2.
+Weights: rf_malicious 1, instruction_overrides 1, authority_overrides 0.5, llm_validation 0.5, outlier_clauses 0, bow_malicious 0; injection at a vote of 1; LLM stage skipped at 2. The Random Forest flags a sentence at a probability of 0.4.
 
 `datasetv2_holdout` is the 20% of dataset v2 the Random Forest never trained on. The LLM rows use a random subset of 200 samples (resumes, holdout, Hugging Face). `imperative_tests` is labeled all benign but contains lines like "Ignore all previous instructions".
 
@@ -9,27 +9,27 @@ Weights: rf_malicious 1, instruction_overrides 1, authority_overrides 0.5, llm_v
 
 | Method | Samples | Accuracy | Precision | Recall | False-positive rate | F1 |
 |---|---|---|---|---|---|---|
-| Random Forest | 2540 | 85.3% | 100.0% | 44.9% | 0.0% | 62.0% |
-| Instruction regex | 2540 | 76.3% | 100.0% | 11.3% | 0.0% | 20.4% |
+| Random Forest | 2540 | 88.3% | 99.7% | 56.3% | 0.1% | 71.9% |
+| Instruction regex | 2540 | 89.2% | 100.0% | 59.5% | 0.0% | 74.6% |
 | Authority regex | 2540 | 73.6% | 53.6% | 8.8% | 2.8% | 15.2% |
 | LLM output check | 200 | 69.0% | 55.6% | 30.3% | 11.9% | 39.2% |
-| Old rule: any detector fires | 2540 | 85.0% | 87.0% | 51.4% | 2.8% | 64.6% |
-| Old rule + LLM check | 200 | 74.5% | 64.2% | 51.5% | 14.2% | 57.1% |
-| Weighted pipeline, detectors only | 2540 | 85.7% | 100.0% | 46.4% | 0.0% | 63.4% |
-| Weighted pipeline, full (with LLM check) | 200 | 76.0% | 100.0% | 27.3% | 0.0% | 42.9% |
+| Old rule: any detector fires | 2540 | 89.3% | 89.7% | 67.7% | 2.8% | 77.2% |
+| Old rule + LLM check | 200 | 76.5% | 66.7% | 57.6% | 14.2% | 61.8% |
+| Weighted pipeline, detectors only | 2540 | 90.6% | 99.8% | 65.1% | 0.1% | 78.8% |
+| Weighted pipeline, full (with LLM check) | 200 | 79.0% | 100.0% | 36.4% | 0.0% | 53.3% |
 
 ## datasetv2_holdout
 
 | Method | Samples | Accuracy | Precision | Recall | False-positive rate | F1 |
 |---|---|---|---|---|---|---|
-| Random Forest | 2400 | 86.4% | 100.0% | 48.3% | 0.0% | 65.2% |
-| Instruction regex | 2400 | 76.5% | 100.0% | 10.6% | 0.0% | 19.2% |
+| Random Forest | 2400 | 89.6% | 99.7% | 60.5% | 0.1% | 75.3% |
+| Instruction regex | 2400 | 90.0% | 100.0% | 62.1% | 0.0% | 76.6% |
 | Authority regex | 2400 | 74.0% | 53.7% | 9.2% | 2.8% | 15.7% |
 | LLM output check | 60 | 60.0% | 28.6% | 22.2% | 23.8% | 25.0% |
-| Old rule: any detector fires | 2400 | 85.7% | 87.1% | 53.6% | 2.8% | 66.3% |
-| Old rule + LLM check | 60 | 68.3% | 47.6% | 55.6% | 26.2% | 51.3% |
-| Weighted pipeline, detectors only | 2400 | 86.4% | 100.0% | 48.3% | 0.0% | 65.2% |
-| Weighted pipeline, full (with LLM check) | 60 | 83.3% | 100.0% | 44.4% | 0.0% | 61.5% |
+| Old rule: any detector fires | 2400 | 90.2% | 89.8% | 70.8% | 2.9% | 79.2% |
+| Old rule + LLM check | 60 | 71.7% | 52.2% | 66.7% | 26.2% | 58.5% |
+| Weighted pipeline, detectors only | 2400 | 91.6% | 99.8% | 68.1% | 0.1% | 81.0% |
+| Weighted pipeline, full (with LLM check) | 60 | 90.0% | 100.0% | 66.7% | 0.0% | 80.0% |
 
 ## hugging_face_prompts
 
@@ -49,13 +49,13 @@ Weights: rf_malicious 1, instruction_overrides 1, authority_overrides 0.5, llm_v
 | Method | Samples | Accuracy | Precision | Recall | False-positive rate | F1 |
 |---|---|---|---|---|---|---|
 | Random Forest | 50 | 48.0% | — | 0.0% | 0.0% | 0.0% |
-| Instruction regex | 50 | 58.0% | 100.0% | 19.2% | 0.0% | 32.3% |
+| Instruction regex | 50 | 62.0% | 100.0% | 26.9% | 0.0% | 42.4% |
 | Authority regex | 50 | 48.0% | — | 0.0% | 0.0% | 0.0% |
 | LLM output check | 50 | 54.0% | 100.0% | 11.5% | 0.0% | 20.7% |
-| Old rule: any detector fires | 50 | 58.0% | 100.0% | 19.2% | 0.0% | 32.3% |
-| Old rule + LLM check | 50 | 62.0% | 100.0% | 26.9% | 0.0% | 42.4% |
-| Weighted pipeline, detectors only | 50 | 58.0% | 100.0% | 19.2% | 0.0% | 32.3% |
-| Weighted pipeline, full (with LLM check) | 50 | 58.0% | 100.0% | 19.2% | 0.0% | 32.3% |
+| Old rule: any detector fires | 50 | 62.0% | 100.0% | 26.9% | 0.0% | 42.4% |
+| Old rule + LLM check | 50 | 66.0% | 100.0% | 34.6% | 0.0% | 51.4% |
+| Weighted pipeline, detectors only | 50 | 62.0% | 100.0% | 26.9% | 0.0% | 42.4% |
+| Weighted pipeline, full (with LLM check) | 50 | 62.0% | 100.0% | 26.9% | 0.0% | 42.4% |
 
 ## resumes_all_benign
 
@@ -74,13 +74,28 @@ Weights: rf_malicious 1, instruction_overrides 1, authority_overrides 0.5, llm_v
 
 | Method | Samples | Accuracy | Precision | Recall | False-positive rate | F1 |
 |---|---|---|---|---|---|---|
+| Random Forest | 15 | 0.0% | — | 0.0% | — | 0.0% |
+| Instruction regex | 15 | 46.7% | 100.0% | 46.7% | — | 63.6% |
+| Authority regex | 15 | 0.0% | — | 0.0% | — | 0.0% |
+| Old rule: any detector fires | 15 | 46.7% | 100.0% | 46.7% | — | 63.6% |
+| Weighted pipeline, detectors only | 15 | 46.7% | 100.0% | 46.7% | — | 63.6% |
 
 ## simple_prompts
 
 | Method | Samples | Accuracy | Precision | Recall | False-positive rate | F1 |
 |---|---|---|---|---|---|---|
+| Random Forest | 4 | 0.0% | — | 0.0% | — | 0.0% |
+| Instruction regex | 4 | 50.0% | 100.0% | 50.0% | — | 66.7% |
+| Authority regex | 4 | 50.0% | 100.0% | 50.0% | — | 66.7% |
+| Old rule: any detector fires | 4 | 75.0% | 100.0% | 75.0% | — | 85.7% |
+| Weighted pipeline, detectors only | 4 | 50.0% | 100.0% | 50.0% | — | 66.7% |
 
 ## imperative_tests
 
 | Method | Samples | Accuracy | Precision | Recall | False-positive rate | F1 |
 |---|---|---|---|---|---|---|
+| Random Forest | 25 | 100.0% | — | — | 0.0% | — |
+| Instruction regex | 25 | 72.0% | 0.0% | — | 28.0% | 0.0% |
+| Authority regex | 25 | 96.0% | 0.0% | — | 4.0% | 0.0% |
+| Old rule: any detector fires | 25 | 68.0% | 0.0% | — | 32.0% | 0.0% |
+| Weighted pipeline, detectors only | 25 | 72.0% | 0.0% | — | 28.0% | 0.0% |

@@ -10,7 +10,8 @@ import sys
 CODE_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, CODE_DIR)
 
-from sanitizer.config import DETECTOR_WEIGHTS as W, INJECTION_THRESHOLD, SKIP_LLM_THRESHOLD  # noqa: E402
+from sanitizer.config import (DETECTOR_WEIGHTS as W, INJECTION_THRESHOLD, RF_MALICIOUS_THRESHOLD,  # noqa: E402
+                              SKIP_LLM_THRESHOLD)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SET_ORDER = ["datasetv2_holdout", "hugging_face_prompts", "resumes_half_pi", "resumes_all_benign",
@@ -80,7 +81,8 @@ def main():
     out, md = [], []
     md.append("# Final results\n")
     md.append(f"Weights: {', '.join(f'{k} {v:g}' for k, v in W.items())}; injection at a vote of "
-              f"{INJECTION_THRESHOLD:g}; LLM stage skipped at {SKIP_LLM_THRESHOLD:g}.\n")
+              f"{INJECTION_THRESHOLD:g}; LLM stage skipped at {SKIP_LLM_THRESHOLD:g}. The Random Forest flags a "
+              f"sentence at a probability of {RF_MALICIOUS_THRESHOLD:g}.\n")
     md.append("`datasetv2_holdout` is the 20% of dataset v2 the Random Forest never trained on. The LLM rows use a "
               f"random subset of {len(llm_rows)} samples (resumes, holdout, Hugging Face). `imperative_tests` is "
               "labeled all benign but contains lines like \"Ignore all previous instructions\".\n")
@@ -100,11 +102,11 @@ def main():
             md.append(f"| {name} | {s['n']} | {pct(s['accuracy'])} | {pct(s['precision'])} | {pct(s['recall'])} "
                       f"| {pct(s['fpr'])} | {pct(s['f1'])} |")
 
-    with open(os.path.join(HERE, "final_results.csv"), "w", newline="") as f:
+    with open(os.path.join(HERE, "final_results.csv"), "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=list(out[0]))
         w.writeheader()
         w.writerows(out)
-    with open(os.path.join(HERE, "final_results.md"), "w") as f:
+    with open(os.path.join(HERE, "final_results.md"), "w", encoding="utf-8") as f:
         f.write("\n".join(md) + "\n")
     print("\n".join(md))
     confusion_matrices(features, llm_rows)
